@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rudina Aliu — Software Engineering Student</title>
+  <meta name="description" content="Software Engineering student at the Faculty of Computer Science and Engineering (FINKI). Explore my projects, skills, and experience.">
+
+  <meta property="og:title" content="Rudina Aliu - Software Engineering Student">
+  <meta property="og:description" content="Software Engineering student at the Faculty of Computer Science and Engineering (FINKI). Explore my projects, skills, and experience.">
+  <meta property="og:image" content="https://rudinaaliu.netlify.app/preview.png">
+  <meta property="og:url" content="https://rudinaaliu.netlify.app/">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rudina Aliu - Software Engineering Student">
+  <meta name="twitter:description" content="Software Engineering student at the Faculty of Computer Science and Engineering (FINKI). Explore my projects, skills, and experience.">
+  <meta name="twitter:image" content="https://rudinaaliu.netlify.app/preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
@@ -403,6 +415,13 @@ color:;
 
     .project-card.featured::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
 
+    .project-card.sekunda { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; background: #14130f; border-color: #14130f; }
+    .project-card.sekunda:hover { border-color: #F6C60F; }
+    .project-card.sekunda::before { background: #F6C60F; }
+    .project-card.sekunda img { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .project-card.sekunda .project-live { color: #F6C60F; }
+    .project-card.sekunda .live-dot { background: #F6C60F; }
+
     .project-top {
       display: flex;
       justify-content: space-between;
@@ -520,28 +539,6 @@ color:;
 color: #E4C8AE;
     }
 
-    .grades-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .grade-item {
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-    }
-
-    .grade-subject { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .grade-score {
-      font-family: 'Syne', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-color: #E4C8AE;
-    }
-
     /* ---------- CONTACT ---------- */
     .contact-inner {
       text-align: center;
@@ -590,7 +587,7 @@ color: #E4C8AE;
       .about-grid { grid-template-columns: 1fr; }
       .projects-grid { grid-template-columns: 1fr; }
       .project-card.featured { grid-column: span 1; }
-      .grades-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-card.sekunda { grid-template-columns: 1fr; }
       .edu-card { flex-direction: column; align-items: flex-start; }
       .edu-right { text-align: left; }
     }
@@ -621,7 +618,7 @@ color: #E4C8AE;
         <p class="hero-eyebrow" data-i18n="hero_eyebrow">Software Engineering Student</p>
         <h1 class="hero-name">Rudina<br/><span>Aliu.</span></h1>
         <p class="hero-desc" data-i18n="hero_desc">
-          First-year CS student at FINKI, Skopje. I build AI-powered web apps that solve real problems for real people — like helping Macedonian farmers grow smarter.
+          Second-year Software Engineering student at FINKI, Skopje. I build full-stack engineering solutions that solve real problems for real people — like helping Macedonian farmers grow smarter.
         </p>
         <div class="hero-links">
           <a href="https://farm-dashboard-two.vercel.app" target="_blank" class="btn-primary">🌾 <span data-i18n="hero_btn_farmai">View FarmAI</span></a>
@@ -630,7 +627,7 @@ color: #E4C8AE;
         </div>
         <div class="hero-stats">
           <div class="stat-item">
-            <div class="stat-num">9.5</div>
+            <div class="stat-num">9.6</div>
             <div class="stat-label" data-i18n="stat_gpa">Average Grade</div>
           </div>
           <div class="stat-item">
@@ -638,12 +635,8 @@ color: #E4C8AE;
             <div class="stat-label" data-i18n="stat_langs">Languages Spoken</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">2</div>
-            <div class="stat-label" data-i18n="stat_ai">Live AI Projects</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">3</div>
-            <div class="stat-label" data-i18n="stat_countries">Countries Supported</div>
+            <div class="stat-num">5</div>
+            <div class="stat-label" data-i18n="stat_ai">Live Projects</div>
           </div>
         </div>
       </div>
@@ -663,8 +656,8 @@ color: #E4C8AE;
     <h2 class="section-title" data-i18n="about_title">Builder. Student.<br/>Multilingual.</h2>
     <div class="about-grid">
       <div class="about-text">
-        <p data-i18n="about_p1">I'm a <strong>first-year Software Engineering student</strong> at FINKI, Ss. Cyril and Methodius University in Skopje. I started coding in high school and graduated with a perfect 4.0 GPA from Математичко Информатичка Гимназија.</p>
-        <p data-i18n="about_p2">I'm passionate about <strong>AI and full-stack development</strong>. My current focus is building products that have real-world impact — FarmAI helps Macedonian farmers use AI to monitor crops and animals, while LexoAI (co-authored with my father, a language professor) helps university instructors teach more effectively.</p>
+        <p data-i18n="about_p1">I'm a <strong>second-year Software Engineering student</strong> at FINKI, Ss. Cyril and Methodius University in Skopje. I started coding in high school and graduated with a perfect 4.0 GPA from Математичко Информатичка Гимназија.</p>
+        <p data-i18n="about_p2">I'm passionate about <strong>full-stack engineering and building systems that solve real problems</strong>. My current focus is engineering products with real-world impact — FarmAI helps Macedonian farmers monitor crops and livestock, while LexoAI (co-authored with a faculty professor) helps university instructors teach more effectively.</p>
         <p data-i18n="about_p3">I speak <strong>Albanian, Macedonian, English</strong>, and have a basic understanding of all Slavic languages. I believe multilingual technology is key to digital inclusion in the Western Balkans.</p>
       </div>
       <div class="skills-grid">
@@ -673,6 +666,7 @@ color: #E4C8AE;
           <div class="tags">
             <span class="tag highlight">Angular</span>
             <span class="tag highlight">TypeScript</span>
+            <span class="tag highlight">JavaScript</span>
             <span class="tag highlight">Node.js</span>
             <span class="tag">C++</span>
             <span class="tag">Python</span>
@@ -711,6 +705,29 @@ color: #E4C8AE;
     <h2 class="section-title" data-i18n="proj_title">Things I've built.</h2>
     <div class="projects-grid">
 
+      <!-- SEKUNDA - FEATURED -->
+      <a href="https://rudiina.github.io/sekunda/" target="_blank" class="project-card featured sekunda">
+        <div>
+          <div class="project-top">
+            <div class="project-icon">⏱️</div>
+            <div class="project-arrow">↗</div>
+          </div>
+          <div class="project-title">Sekunda</div>
+          <div class="project-desc" data-i18n="sekunda_desc">Earthquake early warning from ordinary phones. Phones near the source feel the first weak wave, the server checks that they agree, and towns farther away get seconds of warning before the strong one. Includes a small neural network, a zero-dependency server, an Android test app and a 3D replay of the 1963 Skopje earthquake. It caught 144 of 146 real earthquake recordings it had never seen.</div>
+          <div class="project-tags">
+            <span class="project-tag green">Live ↗</span>
+            <span class="project-tag green">Node.js</span>
+            <span class="project-tag green">JavaScript</span>
+            <span class="project-tag green">Neural network</span>
+            <span class="project-tag">Three.js</span>
+            <span class="project-tag">Android (Java)</span>
+            <span class="project-tag">Docker</span>
+          </div>
+          <div class="project-live"><div class="live-dot"></div> <span data-i18n="live_now">Live now</span> · rudiina.github.io/sekunda</div>
+        </div>
+        <img src="sekunda.jpg" width="1000" height="750" loading="lazy" alt="The 1963 Skopje earthquake replayed on a 3D map, with rings that count the seconds" />
+      </a>
+
       <!-- FARMAI - FEATURED -->
       <a href="https://farm-dashboard-two.vercel.app" target="_blank" class="project-card featured">
         <div class="project-top">
@@ -718,7 +735,7 @@ color: #E4C8AE;
           <div class="project-arrow">↗</div>
         </div>
         <div class="project-title">FarmAI</div>
-        <div class="project-desc" data-i18n="farmai_desc">Full-stack AI-powered farm management app for Macedonian farmers. Features real-time weather, AI crop photo diagnosis, field tracking with harvest countdowns, animal management with photo albums, multilingual support (EN/MK/AL/TR), and daily AI recommendations personalized to each farmer's crops and weather.</div>
+        <div class="project-desc" data-i18n="farmai_desc">Full-stack farm management engineering platform for Macedonian farmers. Features real-time weather, automated crop photo diagnosis, field tracking with harvest countdowns, animal management with photo albums, multilingual support (EN/MK/AL/TR), and personalized daily recommendations based on each farmer's crops and weather.</div>
         <div class="project-tags">
           <span class="project-tag green">Live ↗</span>
           <span class="project-tag green">Angular</span>
@@ -738,12 +755,40 @@ color: #E4C8AE;
           <div class="project-arrow">↗</div>
         </div>
         <div class="project-title">LexoAI</div>
-        <div class="project-desc" data-i18n="lexoai_desc">AI teaching assistant for university language instructors. Co-built with my father, a language professor at the Pedagogical Faculty, Ss. Cyril and Methodius University. Subject of an academic paper submitted to Trakia University Congress 2026.</div>
+        <div class="project-desc" data-i18n="lexoai_desc">Teaching assistant platform for university language instructors. Co-built with a faculty professor at the Pedagogical Faculty, Ss. Cyril and Methodius University. Subject of an academic paper submitted to Trakia University Congress 2026.</div>
         <div class="project-tags">
           <span class="project-tag green">Academic Paper</span>
           <span class="project-tag">Claude API</span>
           <span class="project-tag">Angular</span>
           <span class="project-tag">Node.js</span>
+        </div>
+      </a>
+
+      <!-- PROFESSOR WEBSITE -->
+      <a href="https://lulzimaliu.netlify.app/" target="_blank" class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🎓</div>
+          <div class="project-arrow">↗</div>
+        </div>
+        <div class="project-title" data-i18n="prof_site_title">Faculty Portfolio Website</div>
+        <div class="project-desc" data-i18n="prof_site_desc">Personal website built for a faculty professor, showcasing his academic profile, publications, and courses.</div>
+        <div class="project-tags">
+          <span class="project-tag">HTML/CSS</span>
+          <span class="project-tag">JavaScript</span>
+        </div>
+      </a>
+
+      <!-- COSMOPOLITAN CSO WEBSITE -->
+      <a href="https://cosmopolitann.netlify.app/" target="_blank" class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🤝</div>
+          <div class="project-arrow">↗</div>
+        </div>
+        <div class="project-title" data-i18n="cosmo_site_title">Cosmopolitan CSO Website</div>
+        <div class="project-desc" data-i18n="cosmo_site_desc">Website for Здружение Космополитан, a Skopje-based civil society organization, presenting their mission, projects, and ways to get involved.</div>
+        <div class="project-tags">
+          <span class="project-tag">HTML/CSS</span>
+          <span class="project-tag">JavaScript</span>
         </div>
       </a>
 
@@ -788,7 +833,7 @@ color: #E4C8AE;
         </div>
         <div class="edu-right">
           <div class="edu-year">2025 – Present</div>
-          <div class="edu-grade">9.5 avg</div>
+          <div class="edu-grade">9.6 avg</div>
         </div>
       </div>
       <div class="edu-card">
@@ -802,41 +847,6 @@ color: #E4C8AE;
         </div>
       </div>
     </div>
-
-    <div class="grades-grid" style="margin-top: 32px;">
-      <div class="grade-item">
-        <div class="grade-subject">Business & Management</div>
-        <div class="grade-score">10</div>
-      </div>
-      <div class="grade-item">
-        <div class="grade-subject">Intro to Computer Science</div>
-        <div class="grade-score">9</div>
-      </div>
-      <div class="grade-item">
-        <div class="grade-subject">Mathematics 1</div>
-        <div class="grade-score">10</div>
-      </div>
-      <div class="grade-item">
-        <div class="grade-subject">Professional Skills</div>
-        <div class="grade-score">10</div>
-      </div>
-      <div class="grade-item">
-        <div class="grade-subject">Structural Programming</div>
-        <div class="grade-score">10</div>
-      </div>
-      <div class="grade-item">
-        <div class="grade-subject">Computer Architecture</div>
-        <div class="grade-score">9</div>
-      </div>
-      <div class="grade-item">
-        <div class="grade-subject">Mathematics 2</div>
-        <div class="grade-score">10</div>
-      </div>
-      <div class="grade-item">
-        <div class="grade-subject">Object-Oriented Programming</div>
-        <div class="grade-score">9</div>
-      </div>
-    </div>
   </section>
 
   <!-- CONTACT -->
@@ -844,7 +854,7 @@ color: #E4C8AE;
     <div class="contact-inner">
       <p class="section-eyebrow" style="justify-content: center;" data-i18n="contact_eyebrow">Contact</p>
       <h2 class="section-title" data-i18n="contact_title">Let's talk.</h2>
-      <p class="contact-desc" data-i18n="contact_desc">I'm open to collaborations, research opportunities, and conversations about AI, agriculture tech, and software development.</p>
+      <p class="contact-desc" data-i18n="contact_desc">I'm open to collaborations, research opportunities, and conversations about software engineering, agriculture tech, and full-stack development.</p>
       <div class="contact-links">
         <a href="mailto:rudinaaliu06@gmail.com" class="btn-primary">✉️ rudinaaliu06@gmail.com</a>
         <a href="https://www.linkedin.com/in/rudina-aliu-408aa3279/" target="_blank" class="btn-ghost">LinkedIn ↗</a>
@@ -861,17 +871,20 @@ color: #E4C8AE;
       en: {
         nav_about: "About", nav_projects: "Projects", nav_education: "Education", nav_contact: "Contact",
         hero_eyebrow: "Software Engineering Student",
-        hero_desc: "First-year CS student at FINKI, Skopje. I build AI-powered web apps that solve real problems for real people — like helping Macedonian farmers grow smarter.",
+        hero_desc: "Second-year Software Engineering student at FINKI, Skopje. I build full-stack engineering solutions that solve real problems for real people — like helping Macedonian farmers grow smarter.",
         hero_btn_farmai: "View FarmAI", hero_btn_contact: "Get in touch",
-        stat_gpa: "Average Grade", stat_langs: "Languages Spoken", stat_ai: "Live AI Projects", stat_countries: "Countries Supported",
+        stat_gpa: "Average Grade", stat_langs: "Languages Spoken", stat_ai: "Live Projects",
         about_eyebrow: "About me", about_title: "Builder. Student.\nMultilingual.",
-        about_p1: "I'm a <strong>first-year Software Engineering student</strong> at FINKI, Ss. Cyril and Methodius University in Skopje. I started coding in high school and graduated with a perfect 4.0 GPA from Математичко Информатичка Гимназија.",
-        about_p2: "I'm passionate about <strong>AI and full-stack development</strong>. My current focus is building products that have real-world impact — FarmAI helps Macedonian farmers use AI to monitor crops and animals, while LexoAI helps university instructors teach more effectively.",
+        about_p1: "I'm a <strong>second-year Software Engineering student</strong> at FINKI, Ss. Cyril and Methodius University in Skopje. I started coding in high school and graduated with a perfect 4.0 GPA from Математичко Информатичка Гимназија.",
+        about_p2: "I'm passionate about <strong>full-stack engineering and building systems that solve real problems</strong>. My current focus is engineering products with real-world impact — FarmAI helps Macedonian farmers monitor crops and livestock, while LexoAI (co-authored with a faculty professor) supports university language instructors.",
         about_p3: "I speak <strong>Albanian, Macedonian, English</strong>, and have a basic understanding of all Slavic languages. I believe multilingual technology is key to digital inclusion in the Western Balkans.",
         skills_lang: "Technologies", skills_tools: "Tools & Platforms", skills_spoken: "Spoken Languages",
         proj_eyebrow: "Projects", proj_title: "Things I've built.",
-        farmai_desc: "Full-stack AI-powered farm management app for Macedonian farmers. Features real-time weather, AI crop photo diagnosis, field tracking with harvest countdowns, animal management with photo albums, multilingual support (EN/MK/AL/TR), and daily AI recommendations personalized to each farmer's crops and weather.",
-        lexoai_desc: "AI teaching assistant for university language instructors. Co-built with my father, a language professor. Subject of an academic paper submitted to Trakia University Congress 2026.",
+        sekunda_desc: "Earthquake early warning from ordinary phones. Phones near the source feel the first weak wave, the server checks that they agree, and towns farther away get seconds of warning before the strong one. Includes a small neural network, a zero-dependency server, an Android test app and a 3D replay of the 1963 Skopje earthquake. It caught 144 of 146 real earthquake recordings it had never seen.",
+        farmai_desc: "Full-stack farm management engineering platform for Macedonian farmers. Features real-time weather, automated crop photo diagnosis, field tracking with harvest countdowns, animal management with photo albums, multilingual support (EN/MK/AL/TR), and personalized daily recommendations based on each farmer's crops and weather.",
+        lexoai_desc: "Teaching assistant platform for university language instructors. Co-built with a faculty professor. Subject of an academic paper submitted to Trakia University Congress 2026.",
+        prof_site_title: "Faculty Portfolio Website", prof_site_desc: "Personal website built for a faculty professor, showcasing his academic profile, publications, and courses.",
+        cosmo_site_title: "Cosmopolitan CSO Website", cosmo_site_desc: "Website for Здружение Космополитан, a Skopje-based civil society organization, presenting their mission, projects, and ways to get involved.",
         cpp_title: "C++ Digital Assistant", cpp_desc: "Feature-rich digital assistant in C++ with timekeeping, calculator, number system converter, and interactive games.",
         hospital_title: "Hospital Management System", hospital_desc: "Comprehensive hospital management system in Python handling patient registration, appointments, medical charts, and payments.",
         live_now: "Live now",
@@ -879,23 +892,26 @@ color: #E4C8AE;
         edu_finki_degree: "BSc Software Engineering · Skopje, North Macedonia · Oct 2024 – Present",
         edu_high_degree: "High School — Computer Science & Mathematics · Skopje",
         contact_eyebrow: "Contact", contact_title: "Let's talk.",
-        contact_desc: "I'm open to collaborations, research opportunities, and conversations about AI, agriculture tech, and software development.",
+        contact_desc: "I'm open to collaborations, research opportunities, and conversations about software engineering, agriculture tech, and full-stack development.",
         footer_text: "Built with code and curiosity."
       },
       al: {
         nav_about: "Rreth meje", nav_projects: "Projektet", nav_education: "Arsimi", nav_contact: "Kontakt",
         hero_eyebrow: "Studente e Inxhinierisë Software",
-        hero_desc: "Studente e vitit të parë në FINKI, Shkup. Ndërtoj aplikacione web me inteligjencë artificiale që zgjidhin probleme reale — si ndihma e fermerëve maqedonas të rriten më mençur.",
+        hero_desc: "Studente e vitit të dytë në Inxhinieri Software në FINKI, Shkup. Ndërtoj zgjidhje inxhinierike full-stack që zgjidhin probleme reale — si ndihma e fermerëve maqedonas të rriten më mençur.",
         hero_btn_farmai: "Shiko FarmAI", hero_btn_contact: "Na kontakto",
-        stat_gpa: "Nota mesatare", stat_langs: "Gjuhë të folura", stat_ai: "Projekte AI aktive", stat_countries: "Shtete të mbështetura",
+        stat_gpa: "Nota mesatare", stat_langs: "Gjuhë të folura", stat_ai: "Projekte aktive",
         about_eyebrow: "Rreth meje", about_title: "Ndërtuese. Studente.\nShumëgjuhëshe.",
-        about_p1: "Jam studente e <strong>vitit të parë në Inxhinieri Software</strong> në FINKI, Universiteti Shën Kirili dhe Metodi në Shkup. Fillova të kodoj në shkollë të mesme dhe diplomova me GPA perfekte 4.0.",
-        about_p2: "Jam e apasionuar pas <strong>AI dhe zhvillimit full-stack</strong>. Fokusi im aktual është ndërtimi i produkteve me ndikim real — FarmAI ndihmon fermerët maqedonas të përdorin AI, ndërsa LexoAI ndihmon instruktorët universitarë.",
+        about_p1: "Jam studente e <strong>vitit të dytë në Inxhinieri Software</strong> në FINKI, Universiteti Shën Kirili dhe Metodi në Shkup. Fillova të kodoj në shkollë të mesme dhe diplomova me GPA perfekte 4.0.",
+        about_p2: "Jam e apasionuar pas <strong>inxhinierisë full-stack dhe ndërtimit të sistemeve që zgjidhin probleme reale</strong>. Fokusi im aktual është ndërtimi i produkteve me ndikim real — FarmAI ndihmon fermerët maqedonas të monitorojnë kulturat dhe bagëtinë, ndërsa LexoAI (bashkautor me një profesor i fakultetit) mbështet instruktorët universitarë.",
         about_p3: "Flas <strong>shqip, maqedonisht, anglisht</strong> dhe kam njohuri bazë të të gjitha gjuhëve sllave.",
         skills_lang: "Teknologji", skills_tools: "Mjete dhe Platforma", skills_spoken: "Gjuhë të folura",
         proj_eyebrow: "Projektet", proj_title: "Gjërat që kam ndërtuar.",
-        farmai_desc: "Aplikacion i menaxhimit të fermës me AI për fermerët maqedonas. Moti në kohë reale, diagnoza AI e fotove të kulturave, gjurmimi i fushave, menaxhimi i kafshëve, mbështetje shumëgjuhëshe (EN/MK/AL/TR).",
-        lexoai_desc: "Asistent mësimdhënës AI për instruktorët e gjuhëve universitare. Ndërtuar bashkë me babain tim, profesor gjuhe. Objekt i një punimi akademik të dorëzuar në Kongresin e Universitetit Trakia 2026.",
+        sekunda_desc: "Paralajmërim i hershëm për tërmete nga telefona të zakonshëm. Telefonat pranë burimit e ndiejnë valën e parë të dobët, serveri kontrollon nëse pajtohen, dhe qytetet më larg marrin disa sekonda paralajmërim para valës së fortë. Përfshin një rrjet të vogël nervor, server pa asnjë varësi, aplikacion testues për Android dhe një rikrijim 3D të tërmetit të Shkupit të vitit 1963. Kapi 144 nga 146 regjistrime reale tërmetesh që nuk i kishte parë kurrë.",
+        farmai_desc: "Platformë inxhinierike full-stack për menaxhimin e fermës për fermerët maqedonas. Moti në kohë reale, diagnozë e automatizuar e fotove të kulturave, gjurmimi i fushave, menaxhimi i kafshëve, mbështetje shumëgjuhëshe (EN/MK/AL/TR).",
+        lexoai_desc: "Platformë asistente mësimdhënieje për instruktorët e gjuhëve universitare. Ndërtuar bashkë me një profesor i fakultetit. Objekt i një punimi akademik të dorëzuar në Kongresin e Universitetit Trakia 2026.",
+        prof_site_title: "Website Fakulteti", prof_site_desc: "Website personal i ndërtuar për një profesor i fakultetit, duke shfaqur profilin akademik, publikimet dhe lëndët e tij.",
+        cosmo_site_title: "Website i KOSMOPOLITAN", cosmo_site_desc: "Website për Здружение Космополитан, një organizatë e shoqërisë civile me bazë në Shkup, duke paraqitur misionin, projektet dhe mënyrat për t'u përfshirë.",
         cpp_title: "Asistent Dixhital C++", cpp_desc: "Asistent dixhital i pasur me veçori në C++ me orë, kalkulator, konvertues sistemesh dhe lojëra.",
         hospital_title: "Sistem Menaxhimi Spitali", hospital_desc: "Sistem gjithëpërfshirës i menaxhimit të spitalit në Python për regjistrim pacientësh, takime dhe pagesa.",
         live_now: "Live tani",
@@ -903,23 +919,26 @@ color: #E4C8AE;
         edu_finki_degree: "BSc Inxhinieri Software · Shkup, Maqedonia e Veriut · Tetor 2024 – Tani",
         edu_high_degree: "Shkolla e Mesme — Shkenca Kompjuterike & Matematikë · Shkup",
         contact_eyebrow: "Kontakt", contact_title: "Le të flasim.",
-        contact_desc: "Jam e hapur për bashkëpunime, mundësi kërkimore dhe biseda rreth AI, teknologjisë bujqësore dhe zhvillimit të softuerit.",
+        contact_desc: "Jam e hapur për bashkëpunime, mundësi kërkimore dhe biseda rreth inxhinierisë softuerike, teknologjisë bujqësore dhe zhvillimit full-stack.",
         footer_text: "Ndërtuar me kod dhe kuriozitet."
       },
       mk: {
         nav_about: "За мене", nav_projects: "Проекти", nav_education: "Образование", nav_contact: "Контакт",
         hero_eyebrow: "Студент по Софтверско Инженерство",
-        hero_desc: "Студент прва година на ФИНКИ, Скопје. Градам апликации со вештачка интелигенција кои решаваат вистински проблеми — како помагање на македонски земјоделци да растат попаметно.",
+        hero_desc: "Студент втора година по Софтверско Инженерство на ФИНКИ, Скопје. Градам full-stack инженерски решенија кои решаваат вистински проблеми — како помагање на македонски земјоделци да растат попаметно.",
         hero_btn_farmai: "Погледни FarmAI", hero_btn_contact: "Контактирај ме",
-        stat_gpa: "Просечна оценка", stat_langs: "Зборувани јазици", stat_ai: "Активни АИ проекти", stat_countries: "Поддржани земји",
+        stat_gpa: "Просечна оценка", stat_langs: "Зборувани јазици", stat_ai: "Активни проекти",
         about_eyebrow: "За мене", about_title: "Градител. Студент.\nМногујазичен.",
-        about_p1: "Сум студент на <strong>прва година по Софтверско Инженерство</strong> на ФИНКИ, Универзитет Свети Кирил и Методиј во Скопје. Почнав да кодирам во средно училиште и дипломирав со совршен GPA 4.0.",
-        about_p2: "Страсно ме интересира <strong>АИ и full-stack развој</strong>. Моментално се фокусирам на градење производи со реално влијание — FarmAI им помага на македонските земјоделци да користат АИ, а LexoAI им помага на универзитетските инструктори.",
+        about_p1: "Сум студент на <strong>втора година по Софтверско Инженерство</strong> на ФИНКИ, Универзитет Свети Кирил и Методиј во Скопје. Почнав да кодирам во средно училиште и дипломирав со совршен GPA 4.0.",
+        about_p2: "Страсно ме интересира <strong>full-stack инженерство и градење системи кои решаваат вистински проблеми</strong>. Моментално се фокусирам на инженерство на производи со реално влијание — FarmAI им помага на македонските земјоделци да ги следат посевите и добитокот, а LexoAI (коавтор со факултетски професор) им помага на универзитетските инструктори.",
         about_p3: "Зборувам <strong>албански, македонски, англиски</strong> и имам основно разбирање на сите словенски јазици.",
         skills_lang: "Технологии", skills_tools: "Алатки и Платформи", skills_spoken: "Зборувани јазици",
         proj_eyebrow: "Проекти", proj_title: "Нешта што сум изградил.",
-        farmai_desc: "Full-stack АИ апликација за управување со фарма за македонски земјоделци. Живо време, АИ дијагноза на посеви, следење на полиња со одбројување до берба, управување со животни со фото албум, поддршка на повеќе јазици (EN/MK/AL/TR).",
-        lexoai_desc: "АИ асистент за настава за универзитетски инструктори по јазик. Изграден заедно со мојот татко, професор по јазик. Предмет на академска статија поднесена на Конгресот на Тракискиот Универзитет 2026.",
+        sekunda_desc: "Рано предупредување за земјотреси од обични телефони. Телефоните близу изворот го чувствуваат првиот слаб бран, серверот проверува дали се согласуваат, а подалечните градови добиваат неколку секунди предупредување пред силниот бран. Вклучува мала невронска мрежа, сервер без зависности, тест апликација за Android и 3D приказ на скопскиот земјотрес од 1963. Фати 144 од 146 вистински снимки од земјотреси што никогаш ги немал видено.",
+        farmai_desc: "Full-stack инженерска платформа за управување со фарма за македонски земјоделци. Живо време, автоматизирана дијагноза на посеви преку фотографии, следење на полиња со одбројување до берба, управување со животни со фото албум, поддршка на повеќе јазици (EN/MK/AL/TR).",
+        lexoai_desc: "Платформа за асистенција во наставата за универзитетски инструктори по јазик. Изграден заедно со факултетски професор. Предмет на академска статија поднесена на Конгресот на Тракискиот Универзитет 2026.",
+        prof_site_title: "Веб-сајт за факултетски профил", prof_site_desc: "Личен веб-сајт изработен за факултетски професор, кој ги прикажува неговиот академски профил, публикации и предмети.",
+        cosmo_site_title: "Веб-сајт на КОСМОПОЛИТАН", cosmo_site_desc: "Веб-сајт за Здружение Космополитан, граѓанска организација од Скопје, кој ги претставува нивната мисија, проекти и начини за вклучување.",
         cpp_title: "C++ Дигитален Асистент", cpp_desc: "Богат дигитален асистент во C++ со часовник, калкулатор, конвертор на броевни системи и игри.",
         hospital_title: "Систем за Управување со Болница", hospital_desc: "Сеопфатен систем за управување со болница во Python за регистрација на пациенти, термини и плаќања.",
         live_now: "Живо сега",
@@ -927,7 +946,7 @@ color: #E4C8AE;
         edu_finki_degree: "BSc Софтверско Инженерство · Скопје, Северна Македонија · Октомври 2024 – Сега",
         edu_high_degree: "Средно Училиште — Компјутерски Науки & Математика · Скопје",
         contact_eyebrow: "Контакт", contact_title: "Да зборуваме.",
-        contact_desc: "Отворен сум за соработки, истражувачки можности и разговори за АИ, земјоделска технологија и развој на софтвер.",
+        contact_desc: "Отворен сум за соработки, истражувачки можности и разговори за софтверско инженерство, земјоделска технологија и full-stack развој.",
         footer_text: "Изграден со код и љубопитност."
       }
     };
