@@ -81,7 +81,7 @@ const ray=new THREE.Raycaster();const tap=e=>{if(e.target.closest('a,button'))re
 const A=V(),B=V(),A2=V(),B2=V(),S1=V(),c1=C('#fff'),c2=C('#fff'),lift=x=>x*x*(3-2*x);
 function draw(dt){time+=dt;const p=prog(),goal=p.q;if(qs===null){qs=goal;ts=p.t}const e=manual||calm?1:1-Math.exp(-dt*5.5);qs+=(goal-qs)*e;sx+=(mx-sx)*(1-Math.exp(-dt*4));sy+=(my-sy)*(1-Math.exp(-dt*4));
  const i=Math.min(5,Math.floor(qs)),f=lift(clamp(qs-i)),a=K[i],b=K[i+1],near=Math.round(clamp(qs,0,6));if(near===p.i||Math.abs(goal-qs)<.5)ts+=((near===p.i?p.t:near<p.i?1:0)-ts)*e;
- const z=k=>phone?k.mz*Math.max(1,(.5/(W/H))**.75):Math.max(1,(1.62/(W/H))**.8);
+ const z=k=>phone?k.mz*Math.max(.7,(.5/(W/H))**.75):Math.max(1,(1.62/(W/H))**.8);
  const put=(k,P,L)=>{L.set(...(phone&&k.pl||k.l)).add(k.c);P.set(...k.p).sub(L.clone().sub(k.c)).multiplyScalar(z(k)).add(L)};put(a,A,B);put(b,A2,B2);const arc=Math.sin(f*Math.PI);A.lerp(A2,f);B.lerp(B2,f);A.y+=arc*2.2;const big=ss(5.35,5.95,qs);A.x+=sx*.55*(1-big*.6);A.y-=sy*.3;
  // the end: up, until the whole studio is under us
  cam.position.copy(A);cam.up.set(0,1,0);cam.lookAt(B);const m0=phone?a.m:a.s,m1=phone?b.m:b.s,ox=(m0[0]+(m1[0]-m0[0])*f)*W,oy=(m0[1]+(m1[1]-m0[1])*f)*H;cam.setViewOffset(W,H,ox,-oy,W,H);
@@ -99,7 +99,7 @@ function draw(dt){time+=dt;const p=prog(),goal=p.q;if(qs===null){qs=goal;ts=p.t}
 const fonts=()=>{for(const k of keys){k.q.material.map=k.tex();k.q.material.needsUpdate=true}const old=SC;screens();for(const h of phones)h.s.material.map=SC[h.key];Object.values(old).forEach(t=>t.dispose());still=0};fonts();
 addEventListener('resize',size);size();document.fonts?.load('900 40px "Sofia Sans Extra Condensed"').then(()=>{fonts();size()}).catch(()=>{});
 /* the entrance: my name lands, letter by letter */const enter=()=>{if(calm||scrollY>innerHeight*.5)return;[...N1,...N2].forEach((o,i)=>{Object.assign(o.userData,{y:7+i*1.25,v:0,in:1,k:i%2?1:-1})})};enter();
-let nf=0,slow=0;function frame(n){requestAnimationFrame(frame);if(manual||document.hidden){last=n;return}const raw=(n-last)/1000||0;last=n;slow+=Math.min(.5,raw);if(++nf===14){const m=slow/14;if(m>.034&&pr>.55){pr=Math.max(.55,pr*Math.max(.6,Math.sqrt(.03/m)));size()}nf=slow=0}/* slow devices draw fewer pixels */draw(Math.min(.05,raw))}
+let nf=0,slow=0;function frame(n){requestAnimationFrame(frame);if(manual||document.hidden){last=n;return}const raw=(n-last)/1000||0;last=n;if(raw>.35){/* a window the browser holds back, not a slow device: keep the picture sharp and let the name stand */for(const o of[...N1,...N2])if(o.userData.in)Object.assign(o.userData,{y:0,v:0,in:0,r:0,w:0});draw(.05);return}slow+=raw;if(++nf===14){const m=slow/14;if(m>.034&&pr>.55){pr=Math.max(.55,pr*Math.max(.6,Math.sqrt(.03/m)));size()}nf=slow=0}/* slow devices draw fewer pixels */draw(Math.min(.05,raw))}
 requestAnimationFrame(frame);
 $('#c').addEventListener('webglcontextlost',e=>e.preventDefault());$('#c').addEventListener('webglcontextrestored',()=>location.reload());
 window.__st={enter(){manual=true;enter()},show(y,o={}){manual=true;scrollTo({top:y,behavior:'instant'});size();qs=null;if(o.t!=null)time=o.t;draw.w=o.w??null;for(const q of[...N1,...N2])Object.assign(q.userData,{y:0,v:0,in:0,r:0,w:0});mx=sx=o.x??0;my=sy=o.y??0;for(let k=0;k<(o.n??8);k++)draw(1/60)},go(){manual=false},tops:()=>tops,h:i=>secs[i].offsetHeight,step(d){manual=true;draw(d)}};
