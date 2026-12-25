@@ -13,20 +13,14 @@ jobs:
     container: mcr.microsoft.com/playwright:v1.56.0-noble
     env:
       HOME: /root
-      SHOTS: shots
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save --no-package-lock playwright@1.56.0 && mkdir -p shots
+      - run: npm install --no-save --no-package-lock playwright@1.56.0
       - run: node test/site.mjs chromium
       - run: node test/site.mjs webkit
         if: always()
       - run: node test/site.mjs firefox
         if: always()
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: shots
-          path: shots

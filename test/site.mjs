@@ -16,8 +16,7 @@ for(const p of pages){await g.goto(B+p);await g.waitForTimeout(300);
  await g.setViewportSize({width:1280,height:800})}
 for(const h of seen){const r=await ctx.request.get(h);if(!r.ok())bad.push('dead link '+h)}
 for(const[l,t,lead]of[['sq','sq/sekunda.html','Studente'],['mk','mk/sekunda.html','Студентка'],['en','work/sekunda.html','Software']]){await g.goto(B+'?l='+l);await g.waitForTimeout(300);const r=await g.evaluate(()=>({h:document.querySelector('#sekunda a').getAttribute('href'),t:document.querySelector('[data-t=top]').textContent,l:document.documentElement.lang}));if(r.h!==t||!r.t.startsWith(lead)||r.l!==l)bad.push('language '+l+' '+JSON.stringify(r))}
-await g.goto(B+'?l=en&for=Test');await g.waitForTimeout(800);if(!(await g.innerText('#forx')).includes('Test'))bad.push('no greeting');
-const flat=await g.evaluate(()=>document.body.classList.contains('flat'));if(!flat){await g.click('#pause');if(!/Start/.test(await g.innerText('#pause')))bad.push('pause button')}
-await g.fill('#nm','Skopje');await g.waitForTimeout(300);
+await g.goto(B+'?l=en&for=Test');await g.waitForTimeout(800);const flat=await g.evaluate(()=>document.body.classList.contains('flat'));
+if(flat){for(const s of['#pause','#yours','#forx','[data-t=live]'])if(await g.isVisible(s))bad.push(s+' shows without graphics')}else{if(!(await g.innerText('#forx')).includes('Test'))bad.push('no greeting');await g.click('#pause');if(!/Start/.test(await g.innerText('#pause')))bad.push('pause button');await g.fill('#nm','Skopje');await g.waitForTimeout(300)}
 if(process.env.SHOTS){await g.goto(B);await g.waitForTimeout(2500);await g.screenshot({path:`${process.env.SHOTS}/${name}.png`,timeout:90000})}
 console.log(name,pages.length,'pages',seen.size,'links','waves:',flat?'fallback, no graphics here':'running');console.log(bad.length?'PROBLEMS\n'+[...new Set(bad)].join('\n'):'all good');await br.close();srv.close();process.exit(bad.length?1:0);
