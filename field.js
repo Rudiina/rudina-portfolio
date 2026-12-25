@@ -36,7 +36,7 @@ let go=()=>{};$('#pause').onclick=()=>{still=!still;try{localStorage.motion=stil
 // one colour of studio paper and one ink for each thing
 const SET=[['top','#ff5b2e','#1a0803'],['sekunda','#ffc83d','#1c1603'],['farm','#7ccb6b','#08240c'],['lexo','#7db0ff','#04142f'],['more','#e6e8ea','#0b0c0d'],['study','#17181b','#f4f1ea'],['talk','#ff5b2e','#1a0803']],DARK=['#4a1005','#1c1603','#08240c','#04142f','#22252b','#000000','#4a1005'];
 SET.forEach(([id,b,i])=>{const e=$('#'+id);e.style.setProperty('--b',b);e.style.setProperty('--i',i)});
-let g;try{g=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'})}catch{}
+let g;try{if(document.createElement('canvas').getContext('webgl2'))g=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'})}catch{}
 if(!g||!window.THREE){document.body.classList.add('flat')}else{
 const C=c=>new THREE.Color(c),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),R=(()=>{let a=23;return()=>(a=a*16807%2147483647)/2147483647})(),rr=(a,b)=>a+(b-a)*R(),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,160),bg=C(SET[0][1]);scene.background=bg;scene.fog=new THREE.Fog(bg,18,34);
