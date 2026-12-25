@@ -1,7 +1,7 @@
 // Opens every page in one browser engine, with the same security rules as the live server.
 // node test/site.mjs chromium|webkit|firefox
 import {createServer} from 'node:http';import {readFile,readdir} from 'node:fs/promises';import {join,extname,normalize} from 'node:path';import * as pw from 'playwright';
-const ROOT=process.env.SITE||join(import.meta.dirname,'..'),name=process.argv[2]||'chromium',bad=[],TYPE={'.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg','.woff2':'font/woff2','.pdf':'application/pdf','.xml':'text/xml','.txt':'text/plain'};
+const ROOT=process.env.SITE||join(import.meta.dirname,'..'),name=process.argv[2]||'chromium',bad=[],TYPE={'.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.woff2':'font/woff2','.pdf':'application/pdf','.xml':'text/xml','.txt':'text/plain'};
 const csp=/Content-Security-Policy: (.+)/.exec(await readFile(join(ROOT,'_headers'),'utf8'))[1];
 const srv=createServer(async(q,r)=>{let p=normalize(decodeURIComponent(new URL(q.url,'http://x').pathname));if(p.endsWith('/'))p+='index.html';try{const b=await readFile(join(ROOT,p));r.writeHead(200,{'content-type':TYPE[extname(p)]||'application/octet-stream','content-security-policy':csp,'x-content-type-options':'nosniff'});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(0);
 const B=`http://localhost:${srv.address().port}/`,pages=['','cv.html','404.html'];
